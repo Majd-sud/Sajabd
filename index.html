@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday! 🎂</title>
+  <meta
+    name="description"
+    content="A cute animated birthday surprise with balloons, pomodoro timer, vision board, and a YouTube playlist."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Background FX -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+  <!-- Layout Shell -->
+  <main class="shell">
+    <!-- Header -->
+    <header class="hero shell-hero">
+      <h1 class="type" id="title">Happy Birthday Sjoooo</h1>
+    </header>
+
+    <!-- Left: Vision Board -->
+    <aside class="col left" aria-label="Vision Board">
+      <section class="vb" id="visionBoard">
+        <div class="vb-toolbar">
+          <h2 class="vb-title">Vision Board</h2>
+          <div class="vb-actions">
+            <button id="vbAdd" class="vb-btn" type="button" title="Add note">
+              ＋ Note
+            </button>
+          </div>
+        </div>
+
+        <div class="vb-canvas" id="vbCanvas" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <!-- Middle: Cake + Playlist + Letter -->
+    <section class="col middle" aria-label="Birthday cake and letter">
+      <section class="card">
+        <div class="card-inner">
+          <div class="cake">
+            <img src="./media/giphy.gif" alt="Animated pixel birthday cake" />
+          </div>
+
+          <div class="grid">
+            <!-- Playlist -->
+            <article class="panel" aria-label="Music playlist">
+              <h3>MUSIC for better productivity</h3>
+              <iframe
+                src="https://www.youtube.com/embed/videoseries?list=PLHCoX996_FlscRjjn8Tcil7Kp1xr_glY4"
+                title="Birthday playlist"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </article>
+
+            <!-- Letter -->
+            <article class="panel" aria-label="Birthday letter">
+              <h3>A Birthday Letter</h3>
+              <div class="msg" id="birthday-letter">
+                <p><strong>Dear Saja,</strong></p>
+                <p>
+                  Happy Birthday Gurll! plz become even more rich واصرفي علي
+                  I believe in u. YOU r my plan b موااااح 💋
+                </p>
+                <p>
+                  I pray you win in life, that you get everything you want and more.
+                </p>
+                <p>
+                  <strong>Regards,<br />Mjood</strong>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Right: Pomodoro + To-Do -->
+    <aside class="col right" aria-label="Care kit">
+      <section class="care-panel sleek" id="carePanel">
+        <!-- Pomodoro header -->
+        <div class="cp-header">
+          <span class="cp-title">pomodoro timer</span>
+        </div>
+
+        <!-- Pomodoro Timer -->
+        <div class="ck-timer" id="ckTimer">
+          <svg viewBox="0 0 120 120" class="ck-ring" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9db2db" />
+                <stop offset="100%" stop-color="#efb8b8" />
+              </linearGradient>
+            </defs>
+
+            <circle cx="60" cy="60" r="54" class="ck-bg"></circle>
+            <circle cx="60" cy="60" r="54" class="ck-fg" id="ckRing"></circle>
+          </svg>
+
+          <div class="ck-time" id="ckTime">25:00</div>
+          <div class="ck-label" id="ckLabel">Focus</div>
+        </div>
+
+        <!-- Timer controls -->
+        <div class="ck-actions">
+          <button id="ckToggle" class="primary" type="button">Start</button>
+          <button id="ckReset" class="ghost" type="button">Reset</button>
+        </div>
+
+        <!-- Presets -->
+        <div class="ck-presets" aria-label="Timer presets">
+          <button type="button" data-mode="focus">Focus</button>
+          <button type="button" data-mode="short">Short</button>
+          <button type="button" data-mode="long">Long</button>
+        </div>
+
+        <!-- Cycles -->
+        <div class="ck-cycles" id="ckCycles" aria-label="Completed cycles"></div>
+
+        <!-- Quick To-Do -->
+        <section class="todo" id="todo" aria-label="Quick to-do list">
+          <div class="todo-head">
+            <span class="todo-title">Quick To-Do</span>
+            <span class="todo-count" id="todoCount">0</span>
+          </div>
+
+          <form id="todoForm" class="todo-form" autocomplete="off">
+            <input
+              id="todoInput"
+              class="todo-input"
+              type="text"
+              placeholder="Add a task and hit Enter"
+            />
+          </form>
+
+          <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+          <div class="todo-foot">
+            <button
+              id="todoClear"
+              type="button"
+              class="ghost small"
+            >
+              Clear Tasks
+            </button>
+          </div>
+        </section>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Made by <span id="fromName">Mjood</span>.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./app.js" defer></script>
+</body>
+</html>
